@@ -140,7 +140,7 @@ footer{max-width:1480px;margin:0 auto;padding:0 32px 30px;color:var(--text-muted
 <div class="hero">
   <div class="eyebrow">Process intensification · microscale two-phase flow</div>
   <h1> Two-Phase Microflow Simulator</h1>
-  <p class="lede">A phase-field solver for immiscible laminar flow (water and cyclohexane by default) that runs in your browser. You set the 2D geometry, inlet and outlet conditions, fluid properties and wall contact angles, then watch the interface, velocity and pressure fields evolve. It solves the Navier–Stokes equations coupled with a Cahn–Hilliard phase field, so results can be compared directly with phase-field solvers such as COMSOL Multiphysics.</p>
+  <p class="lede">A phase-field solver for immiscible laminar flow (water and cyclohexane by default) that runs in your browser. You set the 2D geometry, inlet and outlet conditions, fluid properties and wall contact angles, then watch the interface, velocity and pressure fields evolve. It solves the Navier–Stokes equations coupled with a Cahn–Hilliard phase field.</p>
 </div>
   <nav class="tabs" role="tablist">
     <a href="#simulator" id="tab-simulator" aria-current="page">Simulator</a>
@@ -229,12 +229,12 @@ footer{max-width:1480px;margin:0 auto;padding:0 32px 30px;color:var(--text-muted
 <section class="view" id="view-methods">
 <div class="doc" id="methodsDoc">
 <h2 style="margin-top:6px">What the solver does</h2>
-<p>The two fluids are tracked with a <strong>phase-field variable φ</strong>: φ = −1 in Fluid 1 (water), φ = +1 in Fluid 2 (cyclohexane), and a smooth tanh profile of thickness ~ε across the interface. The phase field is moved by the flow and relaxes by Cahn–Hilliard diffusion. In return it sets the local density and viscosity and supplies the surface-tension force to the momentum equation. These are the equations, variable names and default parameters COMSOL uses in its <em>Two-Phase Flow, Phase Field</em> interface.</p>
+<p>The two fluids are tracked with a <strong>phase-field variable φ</strong>: φ = −1 in Fluid 1 (water), φ = +1 in Fluid 2 (cyclohexane), and a smooth tanh profile of thickness ~ε across the interface. The phase field is moved by the flow and relaxes by Cahn–Hilliard diffusion. In return it sets the local density and viscosity and supplies the surface-tension force to the momentum equation.</p>
 
 <h3>1 · Phase field (Cahn–Hilliard, split into two second-order equations)</h3>
 <div class="eq">∂φ/∂<i>t</i> + <b>u</b>·∇φ = ∇·( (γλ/ε²) ∇ψ )<br>
 ψ = −∇·(ε² ∇φ) + (φ² − 1) φ<br>
-λ = 3εσ / √8 &nbsp;(mixing energy density), &nbsp; γ = χ ε² &nbsp;(mobility; χ is COMSOL's “mobility tuning parameter”)</div>
+λ = 3εσ / √8 &nbsp;(mixing energy density), &nbsp; γ = χ ε² &nbsp;(mobility; χ)</div>
 
 <h3>2 · Laminar flow (incompressible Navier–Stokes, variable properties)</h3>
 <div class="eq">ρ ( ∂<b>u</b>/∂<i>t</i> + (<b>u</b>·∇)<b>u</b> ) = −∇<i>p</i> + ∇·[ μ (∇<b>u</b> + ∇<b>u</b><sup>T</sup>) ] + <b>F</b><sub>st</sub> + ρ<b>g</b> − (12μ/<i>d</i>²)<b>u</b><sub>[optional Hele-Shaw]</sub><br>
@@ -243,14 +243,14 @@ footer{max-width:1480px;margin:0 auto;padding:0 32px 30px;color:var(--text-muted
 <h3>3 · The coupling (multiphysics) terms</h3>
 <div class="eq">V<sub>f,2</sub> = (1 + φ)/2, &nbsp; ρ = ρ<sub>1</sub> + (ρ<sub>2</sub> − ρ<sub>1</sub>) V<sub>f,2</sub>, &nbsp; μ = μ<sub>1</sub> + (μ<sub>2</sub> − μ<sub>1</sub>) V<sub>f,2</sub><br>
 <b>F</b><sub>st</sub> = G ∇φ, &nbsp; G = λ ψ / ε² &nbsp;(chemical potential × phase gradient)</div>
-<p>So the flow needs φ (for ρ, μ and the capillary force) and the phase field needs <b>u</b> (for advection). That two-way exchange is the entire multiphysics coupling. It is the same thing COMSOL's <em>Two-Phase Flow, Phase Field</em> coupling node does between its <em>Laminar Flow</em> and <em>Phase Field</em> interfaces.</p>
+<p>So the flow needs φ (for ρ, μ and the capillary force) and the phase field needs <b>u</b> (for advection). That two-way exchange is the entire multiphysics coupling.</p>
 
 <h3>4 · Boundary conditions</h3>
 <table>
 <tr><th>Boundary</th><th>Flow</th><th>Phase field</th></tr>
 <tr><td>Inlet</td><td>Fully developed parabolic profile with mean U (cosine ramp over t<sub>ramp</sub>)</td><td>φ prescribed: pure Fluid 1, pure Fluid 2, or a co-flow split</td></tr>
 <tr><td>Outlet</td><td>Pressure p = p<sub>out</sub>, zero normal velocity gradient</td><td>Zero diffusive flux, advective outflow</td></tr>
-<tr><td>Wetted wall</td><td>No penetration + Navier slip u<sub>t</sub> = β ∂u<sub>t</sub>/∂n (β = slip length; COMSOL's default is β = h)</td><td><b>n</b>·ε²∇φ = −ε² cos θ<sub>w</sub> |∇φ| with |∇φ| = (1−φ²)/(√2 ε), θ<sub>w</sub> through Fluid 1; zero flux of ψ</td></tr>
+<tr><td>Wetted wall</td><td>No penetration + Navier slip u<sub>t</sub> = β ∂u<sub>t</sub>/∂n (β = slip length)</td><td><b>n</b>·ε²∇φ = −ε² cos θ<sub>w</sub> |∇φ| with |∇φ| = (1−φ²)/(√2 ε), θ<sub>w</sub> through Fluid 1; zero flux of ψ</td></tr>
 </table>
 
 <h2>How the equations are solved</h2>
@@ -278,13 +278,13 @@ footer{max-width:1480px;margin:0 auto;padding:0 32px 30px;color:var(--text-muted
 <tr><td>Displacement case (preset 1), 65k steps</td><td>Fluid 1 mass balance</td><td class="num">0</td><td class="num">3.7×10⁻⁷ µm²</td><td class="num">round-off</td></tr>
 </table>
 
-<h2>Mapping to a COMSOL model</h2>
+<h2>Mapping to other solvers model</h2>
 <table>
-<tr><th>COMSOL setting</th><th>Here</th><th>Note</th></tr>
+<tr><th>Setting</th><th>Here</th><th>Note</th></tr>
 <tr><td>Fluid 1 / Fluid 2 (φ = −1 / +1)</td><td>Fluid 1 / Fluid 2</td><td>Same sign convention</td></tr>
 <tr><td>Interface thickness ε<sub>pf</sub> (default h<sub>max</sub>/2)</td><td>ε/h</td><td>Default 1.0 here because a finite-difference grid needs about 4 cells across the interface. Use the same <em>physical</em> ε in both codes.</td></tr>
 <tr><td>Mobility tuning parameter χ (default 1 m·s/kg)</td><td>χ</td><td>Controls contact-line motion and interface relaxation; match it exactly</td></tr>
-<tr><td>Wetted wall, contact angle θ<sub>w</sub></td><td>Wall wettability</td><td>Here θ is measured through Fluid 1. Check which fluid COMSOL's angle refers to in your model with a sessile-drop test; if it is Fluid 2, enter 180° − θ.</td></tr>
+<tr><td>Wetted wall, contact angle θ<sub>w</sub></td><td>Wall wettability</td><td>Here θ is measured through Fluid 1.</td></tr>
 <tr><td>Wetted wall, slip length β (default h)</td><td>Slip length / h</td><td>Set 0 for no-slip on non-wetting walls</td></tr>
 <tr><td>Inlet: laminar inflow, average velocity; phase-field inlet φ<sub>0</sub></td><td>Inlet port</td><td>Fully developed profile</td></tr>
 <tr><td>Outlet: pressure, suppress backflow off</td><td>Outlet port p</td><td>Gauge pressure</td></tr>
@@ -293,23 +293,23 @@ footer{max-width:1480px;margin:0 auto;padding:0 32px 30px;color:var(--text-muted
 
 <h2>Scope and limitations</h2>
 <ul>
-<li>The model is <strong>2D planar</strong>, the same as a 2D COMSOL component. Shallow real microchannels are 3D. The optional Hele-Shaw term (channel depth d) adds the depth-averaged wall friction, which is a reasonable first step toward comparison with experiments viewed from above.</li>
-<li>Time stepping is <strong>explicit</strong>, so Δt is bounded by capillary waves. COMSOL's implicit BDF solver takes larger steps per solve but does more work per step. Wall-clock times are comparable for small grids.</li>
+<li>The model is <strong>2D planar</strong>. Shallow real microchannels are 3D. The optional Hele-Shaw term (channel depth d) adds the depth-averaged wall friction, which is a reasonable first step toward comparison with experiments viewed from above.</li>
+<li>Time stepping is <strong>explicit</strong>, so Δt is bounded by capillary waves. Other Solvers uses an implicit BDF solver that takes larger steps per solve but does more work per step. Wall-clock times are comparable for small grids.</li>
 <li>Uniform Cartesian grid. Curved walls from imported CAD are represented as staircases at resolution h.</li>
-<li>Contact-line motion comes from Cahn–Hilliard diffusion plus Navier slip, as in COMSOL. Dynamic angles therefore depend on χ and β, which is why these two must match when comparing.</li>
+<li>Contact-line motion comes from Cahn–Hilliard diffusion plus Navier slip. Dynamic angles therefore depend on χ and β, which is why these two must match when comparing.</li>
 </ul>
 
 <h2>Roadmap</h2>
 <ul>
-<li><strong>Geometry import:</strong> 2D DXF exported from a COMSOL geometry or a Fusion 360 sketch, rasterised to the cell mask, with inlets and outlets tagged by layer name.</li>
-<li><strong>COMSOL comparison:</strong> load a COMSOL regular-grid export and show difference maps and error norms against this solver at matched times.</li>
-<li><strong>Experimental validation:</strong> overlay measured interface positions or contact angles from microscope images.</li>
+<li><strong>Geometry Import:</strong> 2D DXF exported from any CFD geometry or an CAD sketch, rasterised to the cell mask, with inlets and outlets tagged by layer name.</li>
+<li><strong>Other Solvers Comparison:</strong> load other solvers' regular-grid export and show difference maps and error norms against this solver at matched times.</li>
+<li><strong>Experimental Validation:</strong> overlay measured interface positions or contact angles from microscope images.</li>
 <li><strong>Performance:</strong> move the solver to a Web Worker / WebGPU and add local refinement near the interface.</li>
 </ul>
 </div>
 </section>
 </main>
-<footer>Built by Desmond Obaita· Ph.D. candidate, Chemical Engineering · Solver: staggered-grid Navier–Stokes / Cahn–Hilliard, explicit projection, JavaScript. COMSOL Multiphysics® is a registered trademark of COMSOL AB; this project is independent and not affiliated with COMSOL</footer>
+<footer>Built by Desmond Obaita· Ph.D. candidate, Chemical Engineering · Solver: staggered-grid Navier–Stokes / Cahn–Hilliard, explicit projection, JavaScript.</footer>
 
 <div class="tip" id="tip"></div>
 <div class="toast" id="toast"></div>
