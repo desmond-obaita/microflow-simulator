@@ -133,6 +133,11 @@ button.link{border:0;background:none;color:var(--text-muted);padding:2px 4px}
 .steps li::before{content:counter(s);position:absolute;left:0;top:8px;width:26px;height:26px;border-radius:50%;background:var(--surface-2);border:1px solid var(--line-strong);font:500 12px/24px var(--mono);text-align:center;color:var(--text-primary)}
 code{font:12.5px var(--mono);background:var(--surface-2);padding:1px 5px;border-radius:4px}
 footer{max-width:1480px;margin:0 auto;padding:0 32px 30px;color:var(--text-muted);font-size:12px}
+.feedback-form{display:grid;gap:4px;max-width:520px;margin-top:12px}
+.feedback-form label{color:var(--text-secondary);font-size:13px;margin-top:10px}
+.feedback-form .optional{color:var(--text-muted);font-size:12px}
+.feedback-form textarea{font-family:var(--sans);resize:vertical}
+.feedback-form button{justify-self:start;margin-top:12px}
 </style>
 </head>
 <body>
@@ -306,6 +311,23 @@ footer{max-width:1480px;margin:0 auto;padding:0 32px 30px;color:var(--text-muted
 <li><strong>Experimental Validation:</strong> overlay measured interface positions or contact angles from microscope images.</li>
 <li><strong>Performance:</strong> move the solver to a Web Worker / WebGPU and add local refinement near the interface.</li>
 </ul>
+
+<h2 id="feedback">Share Your Feedback</h2>
+<p>Have ideas for improving the simulator, spotted a bug, or found something hard to use or read? I’d love to hear from you.</p>
+
+<form class="feedback-form" action="https://formspree.io/f/xgakppop" method="POST">
+  <label for="fb-name">Name</label>
+  <input id="fb-name" type="text" name="name" required>
+
+  <label for="fb-email">Email <span class="optional">(optional, if you’d like a reply)</span></label>
+  <input id="fb-email" type="email" name="email">
+
+  <label for="fb-message">Message</label>
+  <textarea id="fb-message" name="message" rows="5" required></textarea>
+
+  <button class="btn primary" type="submit">Send feedback</button>
+</form>
+
 </div>
 </section>
 </main>
