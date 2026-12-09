@@ -182,7 +182,7 @@ footer{max-width:1480px;margin:0 auto;padding:0 32px 30px;color:var(--text-muted
         <button id="csvSave" type="button">Download fields (CSV)</button>
         <button id="csvCopy" type="button">Copy fields (CSV)</button>
       </div>
-      <p class="hint">The CSV has one row per cell centre: x, y [mm], u, v, |u| [mm/s], p [Pa], φ, Fluid 1 fraction. That matches a COMSOL <em>Export → Data</em> on a regular grid, which is what we'll use for side-by-side comparison.</p>
+      <p class="hint">The CSV has one row per cell centre: x, y [mm], u, v, |u| [mm/s], p [Pa], φ, Fluid 1 fraction.</p>
     </div></details>
   </aside>
 
@@ -270,7 +270,7 @@ footer{max-width:1480px;margin:0 auto;padding:0 32px 30px;color:var(--text-muted
 </ol>
 <p><strong>Time step.</strong> The scheme is explicit, so Δt is the smallest of the capillary-wave limit √(ρ̄h³/2πσ), the viscous limit ρh²/4μ, the advective limit and the Cahn–Hilliard stability limit, multiplied by a safety factor. The toolbar shows which limit is active. At microscale the capillary limit nearly always controls, and it scales as h<sup>1.5</sup>, so halving h multiplies the run time by about 11.</p>
 
-<h2>Validation against analytical solutions</h2>
+<h2>Verification against analytical solutions</h2>
 <p>These checks were run with the same solver code that drives this page:</p>
 <table>
 <tr><th>Case</th><th>Quantity</th><th>Exact</th><th>Computed</th><th>Error</th></tr>
@@ -300,16 +300,15 @@ footer{max-width:1480px;margin:0 auto;padding:0 32px 30px;color:var(--text-muted
 <ul>
 <li>The model is <strong>2D planar</strong>. Shallow real microchannels are 3D. The optional Hele-Shaw term (channel depth d) adds the depth-averaged wall friction, which is a reasonable first step toward comparison with experiments viewed from above.</li>
 <li>Time stepping is <strong>explicit</strong>, so Δt is bounded by capillary waves. Other Solvers uses an implicit BDF solver that takes larger steps per solve but does more work per step. Wall-clock times are comparable for small grids.</li>
-<li>Uniform Cartesian grid. Curved walls from imported CAD are represented as staircases at resolution h.</li>
+<li>Uniform Cartesian grid.</li>
 <li>Contact-line motion comes from Cahn–Hilliard diffusion plus Navier slip. Dynamic angles therefore depend on χ and β, which is why these two must match when comparing.</li>
 </ul>
 
 <h2>Roadmap</h2>
 <ul>
 <li><strong>Geometry Import:</strong> 2D DXF exported from any CFD geometry or an CAD sketch, rasterised to the cell mask, with inlets and outlets tagged by layer name.</li>
-<li><strong>Other Solvers Comparison:</strong> load other solvers' regular-grid export and show difference maps and error norms against this solver at matched times.</li>
-<li><strong>Experimental Validation:</strong> overlay measured interface positions or contact angles from microscope images.</li>
-<li><strong>Performance:</strong> move the solver to a Web Worker / WebGPU and add local refinement near the interface.</li>
+<li><strong>Experimental Validation:</strong> Overlay measured interface positions or contact angles from microscope images.</li>
+<li><strong>Performance:</strong> Move the solver to a Web Worker / WebGPU and add local refinement near the interface.</li>
 </ul>
 
 <h2 id="feedback">Share Your Feedback</h2>
@@ -331,7 +330,7 @@ footer{max-width:1480px;margin:0 auto;padding:0 32px 30px;color:var(--text-muted
 </div>
 </section>
 </main>
-<footer>Built by Desmond Obaita· Ph.D. candidate, Chemical Engineering · Solver: staggered-grid Navier–Stokes / Cahn–Hilliard, explicit projection, JavaScript.</footer>
+<footer>Built by Desmond Obaita· Ph.D. candidate, Chemical Engineering · Solver (<em>Early Stages</em>): staggered-grid Navier–Stokes / Cahn–Hilliard, explicit projection, JavaScript.</footer>
 
 <div class="tip" id="tip"></div>
 <div class="toast" id="toast"></div>
